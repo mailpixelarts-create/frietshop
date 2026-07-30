@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal: FRIETSHOP | Phasing East Hospitality</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #121212;
+            --border-color: #262626;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+
+        h1 { font-size: 2.25rem; line-height: 1.2; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.5rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 1rem; }
+        strong { color: var(--text-primary); }
+
+        /* --- HEADER / HERO --- */
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            border: 1px solid var(--accent-white);
+            color: var(--accent-white);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .meta-item strong {
+            font-size: 0.95rem;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            margin-bottom: 3.5rem;
+        }
+
+        /* --- CARDS & LISTS --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+        }
+
+        .phase-tag {
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+            padding: 0.1rem 0.4rem;
+            color: var(--text-secondary);
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        ul li {
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-primary);
+        }
+
+        /* --- TABLE --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .status-check {
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        /* --- PRICING BOX --- */
+        .pricing-box {
+            background: #ffffff;
+            color: #000000;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-box h3, .pricing-box p, .pricing-box strong {
+            color: #000000;
+        }
+
+        .pricing-box p {
+            opacity: 0.8;
+        }
+
+        /* --- CALL TO ACTION / NEXT STEPS --- */
+        .cta-box {
+            border: 1px solid var(--text-primary);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .cta-box h3 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (min-width: 768px) {
+            h1 { font-size: 3rem; }
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+            .card-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HEADER -->
+        <header>
+            <span class="badge">Proposal Document</span>
+            <h1>Hospitality Consultancy & Management Services</h1>
+            <p>Turnkey solution for launching and managing Chennai's first premium Dutch-style fry destination.</p>
+            
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <span>Project</span>
+                    <strong>"FRIETSHOP"</strong>
+                </div>
+                <div class="meta-item">
+                    <span>Location</span>
+                    <strong>Chennai, TN</strong>
+                </div>
+                <div class="meta-item">
+                    <span>Proposed By</span>
+                    <strong>Phasing East Hospitality</strong>
+                </div>
+                <div class="meta-item">
+                    <span>Date / Validity</span>
+                    <strong>22 Jul – 27 Jul 2026</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <section>
+            <h2>01. Executive Summary</h2>
+            <p><strong>Dear Sir,</strong></p>
+            <p>Thank you for the opportunity to present this proposal for "FRIETSHOP". You are building a high-margin, repeat-visit, Instagram-worthy snack brand that bridges the gap between international street food and the beloved Chennai palate.</p>
+            <p>As a seasoned hospitality consultant, I am here to de-risk your investment through a turnkey solution: from concept finalization and site selection to kitchen engineering, team training, and the critical first 90 days of launch management.</p>
+            <p><strong>Goal:</strong> Ensure FRIETSHOP opens on time, on budget, and fully operational within Month 3.</p>
+        </section>
+
+        <!-- 5-PHASE APPROACH -->
+        <section>
+            <h2>02. Scope of Services (5-Phase Approach)</h2>
+            <div class="card-grid">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Concept & Feasibility</h3>
+                        <span class="phase-tag">Phase 1</span>
+                    </div>
+                    <ul>
+                        <li><strong>Market Validation:</strong> Finalize menu mix (Classic, Curly, Sweet Potato) and pricing (₹99 - ₹249).</li>
+                        <li><strong>Brand Finalization:</strong> Lock final name, logo, and tagline options.</li>
+                        <li><strong>SOP Drafting:</strong> Create food handling SOPs tailored to Chennai’s humidity.</li>
+                        <li><strong>Financial Modeling:</strong> Build detailed P&L, break-even analysis, and ROI calculator.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Design & Kitchen Eng.</h3>
+                        <span class="phase-tag">Phase 2 (W4-8)</span>
+                    </div>
+                    <ul>
+                        <li><strong>Layout Planning:</strong> Provide detailed 2D floor plans & 3D renders.</li>
+                        <li><strong>Equipment Sourcing:</strong> Procure double-fryers, cold storage, and TN-weather ventilation.</li>
+                        <li><strong>Vendor Vetting:</strong> Onboard local suppliers for Ooty potatoes, packaging, and sauces.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Menu & Recipe R&D</h3>
+                        <span class="phase-tag">Phase 3 (W5-9)</span>
+                    </div>
+                    <ul>
+                        <li><strong>Recipe Costing:</strong> Standardize gram weights, oil temp (180°C), and fry times.</li>
+                        <li><strong>Sauce R&D:</strong> Finalize 6 shelf-stable core sauces (Frietsaus, Peanut Satay, Kuzhambu Gravy, etc.).</li>
+                        <li><strong>Batch Testing:</strong> Host "Test Kitchen Day" to finalize the spice ladder.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recruitment & Training</h3>
+                        <span class="phase-tag">Phase 4 (W8-11)</span>
+                    </div>
+                    <ul>
+                        <li><strong>Hiring:</strong> Oversee hiring for 1 Store Manager, 4 Counter Staff, and 2 Kitchen Hands.</li>
+                        <li><strong>2-Week Bootcamp:</strong> Double-Fry technique, customer service ritual, hygiene & safety protocols.</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="card-header">
+                        <h3>Pre-Launch & Grand Opening</h3>
+                        <span class="phase-tag">Phase 5 (W12-14)</span>
+                    </div>
+                    <ul>
+                        <li><strong>Soft Launch:</strong> 3-day operational test run for friends & family.</li>
+                        <li><strong>Marketing Activation:</strong> Execute influencer "Fry-Off" and Zomato/Swiggy onboarding.</li>
+                        <li><strong>Grand Opening:</strong> 7 days of on-site presence for operational oversight and crowd control.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- POST-LAUNCH RETAINER -->
+        <section>
+            <h2>03. Post-Launch Management Retainer</h2>
+            <p>Recommended for the first 6 months to ensure long-term stability and profitability:</p>
+            <ul>
+                <li><strong>Weekly Audits:</strong> Prevent potato inventory shrinkage and wastage.</li>
+                <li><strong>Sales & Menu Optimization:</strong> Adjust menu matrix based on top-performing sauces.</li>
+                <li><strong>Platform Reputation:</strong> Manage social media feedback and delivery platform reviews.</li>
+                <li><strong>On-Site Mystery Audits:</strong> 3 site visits per week for retraining and quality assurance.</li>
+            </ul>
+        </section>
+
+        <!-- DELIVERABLES & TIMELINE -->
+        <section>
+            <h2>04. Deliverables Checklist</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Deliverable</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Final Approved Brand Identity (Logo, Colors, Fonts)</td><td class="status-check">✓ Included</td></tr>
+                    <tr><td>2</td><td>Ready-to-print Menu Board & Digital UI Specs</td><td class="status-check">✓ Included</td></tr>
+                    <tr><td>3</td><td>Kitchen Layout & Equipment Procurement List</td><td class="status-check">✓ Included</td></tr>
+                    <tr><td>4</td><td>Full Recipe Book (Weights, Temps, & Costs)</td><td class="status-check">✓ Included</td></tr>
+                    <tr><td>5</td><td>Staff Training Manual & Duty Rosters</td><td class="status-check">✓ Included</td></tr>
+                    <tr><td>6</td><td>Launch Marketing Calendar (30-day plan)</td><td class="status-check">✓ Included</td></tr>
+                    <tr><td>7</td><td>12-month Cash Flow Projection Template</td><td class="status-check">✓ Included</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>05. Project Timeline</h2>
+            <p><em>Total duration: 14 Weeks (~3.5 Months)</em></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Duration</th>
+                        <th>Timeline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Phase 1: Concept & Feasibility</td><td>3 Weeks</td><td>Weeks 1 - 3</td></tr>
+                    <tr><td>Phase 2: Design & Engineering</td><td>4 Weeks</td><td>Weeks 4 - 8 (Parallel)</td></tr>
+                    <tr><td>Phase 3: Menu R&D</td><td>4 Weeks</td><td>Weeks 5 - 9 (Parallel)</td></tr>
+                    <tr><td>Phase 4: Recruitment & Training</td><td>3 Weeks</td><td>Weeks 8 - 11</td></tr>
+                    <tr><td>Phase 5: Soft Launch & Grand Opening</td><td>2 Weeks</td><td>Weeks 12 - 14</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- FINANCIAL STRUCTURE -->
+        <section>
+            <h2>06. Investment & Fee Structure</h2>
+            
+            <div class="pricing-box">
+                <h3>Option A: Comprehensive Consultancy (Pre-Opening)</h3>
+                <p>Fixed Project Fee: <strong>₹ [ Insert Amount ]</strong></p>
+                <p>Covers Phases 1 through 5 up to Grand Opening day. Travel/accommodation billed separately at actuals.</p>
+            </div>
+
+            <div class="pricing-box">
+                <h3>Option B: Turnkey + 6-Month Retainer (Recommended)</h3>
+                <p>Fixed Pre-Opening Fee: <strong>₹ [ Insert Amount ]</strong></p>
+                <p>Monthly Management Retainer: <strong>₹ [ Insert Amount ] / month</strong></p>
+                <p>Includes weekly site visits, inventory audits, and reputation management.</p>
+            </div>
+
+            <h3>Payment Terms</h3>
+            <ul>
+                <li><strong>40% Advance</strong> upon signing (Initiates Phase 1 & 2)</li>
+                <li><strong>30% Progress Payment</strong> upon delivery of Menu Engineering & Recruitment (Phase 3 & 4)</li>
+                <li><strong>30% Final Payment</strong> upon successful Grand Opening (Phase 5)</li>
+            </ul>
+        </section>
+
+        <!-- WHY WORK WITH ME & TERMS -->
+        <section>
+            <h2>07. Advantage & Terms</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Why Work With Me?</h3>
+                    <ul>
+                        <li><strong>Chennai Expertise:</strong> Deep knowledge of local potato sourcing, humidity control, and pricing.</li>
+                        <li><strong>Physical Presence:</strong> On-site during critical training and launch phases.</li>
+                        <li><strong>Scalable Model:</strong> Designed for easy replication in Bengaluru or Hyderabad.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Terms & Conditions</h3>
+                    <ul>
+                        <li><strong>Exclusivity:</strong> No competing fry concept engagements within a 10km radius.</li>
+                        <li><strong>IP Rights:</strong> All brand assets, SOPs, and recipes belong to the Client upon full payment.</li>
+                        <li><strong>Termination:</strong> 30-day written notice required by either party.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT STEPS / CTA -->
+        <section class="cta-box">
+            <h2>08. Next Steps</h2>
+            <p>1. <strong>Site Selection:</strong> Share shortlisted real estate options for footfall analysis.</p>
+            <p>2. <strong>Sign & Return:</strong> Sign and return a duplicate copy of this proposal.</p>
+            <p>3. <strong>Initiation:</strong> Receive Day-1 Action Plan upon 40% advance payment.</p>
+            
+            <div class="contact-info">
+                <strong>George Chinnapa</strong><br>
+                <span style="color: var(--text-secondary); font-size: 0.95rem;">Lead Hospitality Consultant | Phasing East Hospitality</span><br>
+                <strong>+91 79943 97927</strong>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>&copy; 2026 Phasing East Hospitality. Confidential Proposal prepared for FRIETSHOP Chennai.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

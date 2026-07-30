@@ -1,0 +1,131 @@
+Group 1: The Absurd & The Ridiculous
+1. The Giant Comedy Prop
+
+Prompt: Black and white minimalist photography, 16:9, the silhouette of a tiny human hand holding up an absurdly oversized, comical rubber chicken against a massive blank white wall, the chicken's shadow stretches out comically long across the negative space, stark contrast, humorous scale mismatch, film noir lighting, --ar 16:9.
+Negative Prompt: Indian stereotypes, saree, bindi, temple, cow, crowd, bright colors, traditional, religious, chaotic, street food.
+
+2. The Invisible Banana Peel
+
+Prompt: Black and white high-contrast silhouette, 16:9, a pair of feet suspended in mid-air, about to slip on an invisible banana peel (only the shadow of the peel is visible on the floor), comedic timing frozen in a split second, clean minimalist composition, large negative space, --ar 16:9.
+Negative Prompt: Indian clothes, jewelry, festival, cultural symbols, people, busy backgrounds, bright colors.
+
+3. The Pie in the Face (Abstract)
+
+Prompt: Black and white minimalist abstract, 16:9, the perfect silhouette of a classic cream pie flying through the air, completely frozen mid-flight, heading toward a blank white silhouette of a face, the rest of the frame is empty void, comedic tension, cinematic slow-motion vibe, --ar 16:9.
+Negative Prompt: Indian face, turban, bindi, saree, spices, crowded, colorful, traditional.
+
+4. The Slapstick Tripwire
+
+Prompt: Black and white minimalist shot, 16:9, a single horizontal tripwire stretched across the bottom of the frame, the shadow of a person's legs tripping over it, captured in a ridiculous flailing pose, pure comedy through shadow play, deep black background, --ar 16:9.
+Negative Prompt: People, clothing, Indian attire, bright light, busy frame, colorful.
+
+5. The Wobbly Prop
+
+Prompt: Black and white fine art silhouette, 16:9, a gigantic, comically wobbly fake glass of water balancing on a thin stick, the shadow of the glass is distorted and trembles against a white wall, visual absurdity, minimalist comic art, --ar 16:9.
+Negative Prompt: Indian scenery, temples, religious objects, people, colorful, textile, market.
+
+Group 2: The Writer's Room & Comic Timing
+6. The Blank Page Panic
+
+Prompt: Black and white high-contrast image, 16:9, the silhouette of a writer's head resting flat on a desk, a single blank sheet of paper in front of them, the paper glows pure white, the writer's shadow is slumped in comedic exhaustion, large negative space, silent comedy style, --ar 16:9.
+Negative Prompt: Indian clothes, jewelry, bindi, cultural elements, bright colors, crowded, festival.
+
+7. The Joke on Paper
+
+Prompt: Black and white minimalist composition, 16:9, a single piece of paper with a large, exaggerated question mark written on it in ink, the shadow of a hand holding a pen is frozen over the paper, as if the writer forgot the punchline, comedic pause, clean geometry, --ar 16:9.
+Negative Prompt: People, bright colors, Indian motifs, traditional, messy, religious.
+
+8. The Invisible Audience
+
+Prompt: Black and white cinematic shot, 16:9, a solitary microphone stand on an empty stage, the shadow of an invisible comedian's hand (only the shadow is visible) holding the mic and pulling it closer, as if whispering a joke to an empty room, deadpan comedy, vast negative space, --ar 16:9.
+Negative Prompt: Indian people, stage costumes, colorful lights, bright backgrounds, cultural, ethnic.
+
+9. The Funny Prop Hat
+
+Prompt: Black and white minimalist silhouette, 16:9, an exaggerated, comically tall dunce hat or clown hat casting a ridiculous, leaning shadow on a perfectly white wall, the shadow is intentionally crooked and silly, minimalist composition, --ar 16:9.
+Negative Prompt: Indian traditional headgear, turban, jewelry, clothes, crowded, bright colors.
+
+10. The Typo
+
+Prompt: Black and white abstract photo, 16:9, a typewriter key being pressed down, but the silhouette of the letter striking the paper creates a giant, cartoonish exclamation mark instead of a letter, visual pun, minimalist, high contrast, --ar 16:9.
+Negative Prompt: Indian script, religious text, traditional, colorful, people, busy.
+
+Group 3: Physical Comedy & Body Language
+11. The Backwards Walk
+
+Prompt: Black and white dramatic silhouette, 16:9, the shadow of a person walking backward, their arms flailing in a clumsy, exaggerated way, the feet are shuffling comically, captured in stark contrast against a pure white floor, large negative space, silent film aesthetic, --ar 16:9.
+Negative Prompt: Indian clothes, traditional, bindi, jewelry, colorful, crowded.
+
+12. The Squeeze
+
+Prompt: Black and white minimalist shot, 16:9, the silhouette of a person trying to squeeze through an impossibly small door frame, their body is distorted and squished comically, the door frame is perfectly straight, stark geometric contrast, --ar 16:9.
+Negative Prompt: Indian architecture, temples, cultural symbols, bright colors, ethnic wear.
+
+13. The Mime Trap
+
+Prompt: Black and white high-contrast image, 16:9, the silhouette of a hand slapping against an invisible glass wall, the fingers are splayed out in an exaggerated, comical shock, the rest of the frame is pure negative space, slapstick, --ar 16:9.
+Negative Prompt: Indian person, face, jewelry, clothes, bright colors, traditional, busy.
+
+14. The Tiptoe Comic
+
+Prompt: Black and white minimalist photograph, 16:9, the silhouette of a person tiptoeing very dramatically, knees bent, arms out, trying to be sneaky, but the shadow looks completely ridiculous and over-the-top, cinematic lighting, --ar 16:9.
+Negative Prompt: Indian attire, bindi, henna, festival, bright background, crowded.
+
+15. The Unlucky Balloon
+
+Prompt: Black and white fine art silhouette, 16:9, a single balloon floating in mid-air, with a comically tiny needle hovering just below it, the shadows of the balloon and needle are razor sharp against a huge empty wall, comedic tension, minimalist, --ar 16:9.
+Negative Prompt: Indian festivals, colorful, people, traditional, religious, clutter.
+
+Group 4: The Editorial & Directorial Jokes (Breaking the Fourth Wall)
+16. The Overwritten Script
+
+Prompt: Black and white minimalist abstract, 16:9, a gigantic script book floating in the void, with a comically tiny eraser held by an invisible hand, about to erase an entire page of dialogue, visual comedy about editing, clean lines, --ar 16:9.
+Negative Prompt: Indian script, religious text, traditional, colorful, people.
+
+17. The Outtake Light
+
+Prompt: Black and white cinematic silhouette, 16:9, an empty director's chair, but a giant, comical "STOP" sign silhouette is placed right in front of it, the chair's shadow is cut off by the sign, humorous meta-commentary on bad takes, --ar 16:9.
+Negative Prompt: Indian culture, bright colors, crowded, traditional, ethnic wear.
+
+18. The Joke That Fell Flat
+
+Prompt: Black and white minimalist shot, 16:9, a single balloon deflating, its shadow shrinking down to a tiny, pathetic crumple on the floor, the rest of the frame is huge empty white space, visual pun for a joke that bombed, --ar 16:9.
+Negative Prompt: Indian, traditional, colors, clutter, people, religious.
+
+19. The Glasses Gag
+
+Prompt: Black and white high-contrast image, 16:9, the silhouette of a pair of oversized, comical "groucho" glasses (thick eyebrows, nose, mustache) floating in a completely empty void, the glasses cast a perfect, crisp shadow on the white floor, minimalist absurdity, --ar 16:9.
+Negative Prompt: Indian face, mustache style, turban, bindi, culture, colorful.
+
+20. The Director's Faux Pas
+
+Prompt: Black and white minimalist photography, 16:9, the silhouette of a director holding a bullhorn to their mouth, but the bullhorn is comically upside down, the shadow of the horn points backward, visual absurdity, hilarious and clean composition, --ar 16:9.
+Negative Prompt: Indian, traditional, colorful, crowd, set, crew, bright lights.
+
+Quick-Reference Negative Prompt Checklist (Add to ALL of the above):
+Indian stereotypes, saree, kurta, bindi, henna, turmeric, temples, ghats, cows, beggars, crowded markets, street food, chai, festivals, Holi, Diwali, bright colors, red, orange, yellow, gold, traditional jewelry, rural scenery, slums, dense vegetation, Indian ethnicity, religious symbols, flags, noisy backgrounds, chaotic crowds, over-saturated, typical Indian tourism photos.
+
+
+
+Comedy lives in timing and surprise."cartoonish, playful, exaggerated, whimsical, farcical, absurd, slapstick, humorous, lighthearted, silent comedy, vaudeville, physical comedy."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vimeo HD Thumbnail Grabber - for iframe posters</title>
+<style>
+  :root{ --orange:#FF5A1F; --bg:#111; --card:#1e1e1e; --muted:#888; }
+  body{ font-family:Inter,system-ui,sans-serif; background:var(--bg); color:#fff; margin:0; padding:32px; }
+  h1{ font-size:28px; margin-bottom:8px; }
+  p.sub{ color:var(--muted); margin-top:0; }
+  .wrap{ max-width:900px; margin:0 auto; }
+  textarea{ width:100%; background:#222; color:#fff; border:1px solid #333; border-radius:12px; padding:16px; min-height:120px; font-size:15px; }
+  button{ background:var(--orange); color:#fff; border:0; padding:12px 22px; border-radius:100px; font-weight:600; cursor:pointer; margin-top:14px; font-size:15px; }
+  button.secondary{ background:#2a2a2a; margin-left:8px; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px; }
+  @media(max-width:700px){ .grid{ grid-template-columns:1fr; } }
+  .card{ background:var(--card); border-radius:18px; overflow:hidden; border:1px solid #2a2a2a; }
+  .card img{ width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000; }
+  .card .meta{ padding:14px 16px; }
+  .card .meta .id{ font-size:12px; color:var(--muted); }
+  .card .meta .title{ font-size:14px; font-weight:600; margin:6px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .actions a{ color:var(--orange); font-size:13px; text-decoration:none; margin-right:14px; font-weight:600; }
+  code.block{ display:block; background:#111; border:1px solid #2a2a2a; padding:12px; border-radius:10px; font-size:12px; margin-top:32px; white-space:pre-wrap; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Vimeo → HD Screenshot for iframe</h1>
+  <p class="sub">Paste Vimeo links (one per line). I'll pull the max-res thumbnails (1280x720 / 1920x1080) + give you copy-paste iframe poster code for your portfolio.</p>
+  
+  <textarea id="input" placeholder="https://vimeo.com/123456789
+https://vimeo.com/987654321
+..."></textarea>
+  <div>
+    <button id="go">Get HD Screenshots</button>
+    <button class="secondary" onclick="document.getElementById('input').value='https://vimeo.com/76979871\nhttps://vimeo.com/148751763';">Try demo links</button>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <code class="block" id="help">// HOW TO USE POSTER FOR IFRAME (lazy-load pattern for your portfolio)
+// 1. Download the HD jpg
+// 2. Use this HTML structure:
+
+&lt;div style="position:relative; aspect-ratio:16/9; background:#000; border-radius:16px; overflow:hidden"&gt;
+  &lt;img src="YOUR-HD-THUMBNAIL.jpg" style="width:100%; height:100%; object-fit:cover" id="poster-VIDEOID"&gt;
+  &lt;button onclick="this.nextElementSibling.style.display='block'; this.previousElementSibling.style.display='none'; this.style.display='none'" 
+    style="position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; background:#FF5A1F; border:0; color:#fff; font-size:28px; cursor:pointer"&gt;▶&lt;/button&gt;
+  &lt;iframe src="https://player.vimeo.com/video/VIDEOID?autoplay=1" style="display:none; position:absolute; inset:0; width:100%; height:100%; border:0" allow="autoplay; fullscreen" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+  </code>
+</div>
+
+<script>
+function extractId(url){
+  const m = url.trim().match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)/);
+  return m ? m[1] : null;
+}
+
+async function fetchThumb(id){
+  // Try oEmbed first - returns thumbnail_url
+  try{
+    const oembedUrl = `https://vimeo.com/api/oembed.json?url=https://vimeo.com/${id}`;
+    const r = await fetch(oembedUrl);
+    if(r.ok){
+      const data = await r.json();
+      let thumb = data.thumbnail_url; // ex: https://i.vimeocdn.com/video/123_640.jpg
+      // Try to upgrade resolution
+      const hd_1280 = thumb.replace(/_(\d+)(\.jpg|\.webp)/, '_1280$2').replace(/\?.*/, '');
+      const hd_1920 = thumb.replace(/_(\d+)(\.jpg|\.webp)/, '_1920$2').replace(/\?.*/, '');
+      // The best trick: replace size with 1280x720 or 1920x1080
+      const hd_1920x1080 = thumb.split('_')[0] + '_1920x1080.jpg';
+      const hd_1280x720 = thumb.split('_')[0] + '_1280x720.jpg';
+      return {
+        title: data.title || `Vimeo ${id}`,
+        thumb640: thumb,
+        thumb1280: hd_1280x720,
+        thumb1920: hd_1920x1080,
+        author: data.author_name
+      };
+    }
+  }catch(e){ console.warn(e); }
+  // Fallback using vumbnail
+  return {
+    title: `Vimeo ${id}`,
+    thumb640: `https://vumbnail.com/${id}.jpg`,
+    thumb1280: `https://vumbnail.com/${id}_large.jpg`,
+    thumb1920: `https://vumbnail.com/${id}.jpg`, // vumbnail doesn't have 1920 but we'll try vimeocdn pattern
+    author: ''
+  };
+}
+
+document.getElementById('go').onclick = async () => {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '<p style="color:#666">Loading HD thumbnails...</p>';
+  const lines = document.getElementById('input').value.split('\n').filter(Boolean);
+  const ids = lines.map(extractId).filter(Boolean);
+  if(!ids.length){ grid.innerHTML = '<p style="color:#ff5a1f">No valid Vimeo IDs found. Paste like https://vimeo.com/123456789</p>'; return; }
+  grid.innerHTML = '';
+  for(const id of ids){
+    const card = document.createElement('div');
+    card.className='card';
+    card.innerHTML = `<div style="padding:40px; text-align:center; color:#666">Loading ${id}...</div>`;
+    grid.appendChild(card);
+    const data = await fetchThumb(id);
+    // Try 1920 first, fallback
+    const bestUrl = data.thumb1920;
+    card.innerHTML = `
+      <img src="${bestUrl}" onerror="this.onerror=null; this.src='${data.thumb1280}'; this.nextElementSibling.querySelector('.res').innerText='1280x720 (fallback)'" alt="">
+      <div class="meta">
+        <div class="id">ID: ${id} ${data.author?' • '+data.author:''}</div>
+        <div class="title" title="${data.title}">${data.title}</div>
+        <div style="font-size:11px; color:#666; margin-bottom:10px;" class="res">Trying 1920x1080 → fallback to 1280x720</div>
+        <div class="actions">
+          <a href="${data.thumb1920}" target="_blank" download>Download 1920</a>
+          <a href="${data.thumb1280}" target="_blank" download>Download 1280</a>
+          <a href="${data.thumb640}" target="_blank">640</a>
+        </div>
+        <code class="block" style="font-size:10px; margin-top:12px;">https://player.vimeo.com/video/${id}</code>
+      </div>
+    `;
+  }
+};
+</script>
+</body>
+</html>
